@@ -1,0 +1,12 @@
+# Dipendenze minime (obbligatorie)
+pypdf>=4.0
+
+# --- Opzionali ---------------------------------------------------------
+# Retrieval semantico locale (consigliato): embeddings multilingue offline
+# sentence-transformers>=2.6
+
+# Motore LLM locale alternativo a Ollama (modelli GGUF su disco)
+# llama-cpp-python>=0.2.79
+
+# Interfaccia web locale
+# gradio>=4.0
