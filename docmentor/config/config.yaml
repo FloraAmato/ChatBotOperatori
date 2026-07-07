@@ -1,0 +1,78 @@
+# =============================================================
+# DocMentor — configurazione principale (tutto locale)
+# =============================================================
+
+llm:
+  # Backend del modello GRANDE (unica chiamata LLM per turno, la sintesi).
+  # "ollama" | "llamacpp_server" | "extractive" (fallback senza LLM)
+  backend: ollama
+  ollama_url: http://localhost:11434
+  # Candidati con buona resa in italiano; quantizzazione Q4_K_M/Q5 consigliata.
+  model: llama3.1:8b            # alternativa: qwen2.5:7b-instruct
+  llamacpp_url: http://localhost:8080   # llama.cpp server (--api)
+  temperature: 0.2
+  max_tokens: 1024
+  num_thread: 0                 # 0 = auto
+  num_gpu: -1                   # -1 = auto (offload GPU se disponibile)
+  keep_alive: 30m               # tiene il modello caldo in Ollama
+  warmup_on_start: true         # prima inferenza fittizia all'avvio
+
+  # Modello PICCOLO per router/verificatore (mai il modello grande).
+  # Usato SOLO se le regole deterministiche non bastano. "" = solo regole.
+  small_model: ""               # es. "qwen2.5:1.5b-instruct"
+
+embeddings:
+  # Modello locale sentence-transformers/FlagEmbedding. Se il pacchetto o il
+  # modello non sono disponibili si lavora in solo-lessicale (FTS5/BM25).
+  model: BAAI/bge-m3            # alternativa: intfloat/multilingual-e5-large
+  enabled: auto                 # auto | true | false
+
+retrieval:
+  top_k_per_agent: 8            # candidati per sotto-agente
+  final_top_k: 8                # chunk passati al sintetizzatore (6-10)
+  rrf_k: 60                     # costante reciprocal rank fusion
+  rerank: false                 # cross-encoder locale opzionale
+  rerank_model: BAAI/bge-reranker-v2-m3
+  rerank_candidates: 20
+
+agents:
+  max_parallel_subagents: 3
+  agent_timeout_s: 5.0
+  doc_agent_per: macroarea      # macroarea | documento
+  clarify_when_ambiguous: true  # una sola domanda mirata, se il routing fallisce
+
+verification:
+  # "append": streaming subito, verifica a fine stream con nota correttiva.
+  # "strict": verifica PRIMA di mostrare la risposta (niente streaming reale).
+  mode: append
+  sentence_coverage_threshold: 0.45
+  min_grounded_ratio: 0.30      # sotto questa copertura complessiva -> risposta standard di assenza
+
+memory:
+  short_term_turns: 6           # turni verbatim nella finestra
+  summary_max_chars: 800        # riassunto incrementale dei turni più vecchi
+  db_path: docmentor/storage/docmentor.db
+
+cache:
+  semantic_answer_threshold: 0.92   # similarità per riuso risposta in cache
+  retrieval_ttl_s: 86400
+
+ingestion:
+  chunk_max_chars: 3500
+  chunk_overlap_chars: 250
+  ocr_fallback: true            # Tesseract (ita+eng) su pagine senza testo
+  parallel_workers: 4
+
+latency_targets:                # verificati dal report batch
+  first_token_s: 3.0
+  p50_total_s: 10.0
+  structured_lookup_s: 1.0
+
+paths:
+  storage_dir: docmentor/storage
+  manuals_dir: documents        # cartella di default dei manuali
+  ui_dir: docmentor/ui
+
+server:
+  host: 127.0.0.1               # SOLO locale
+  port: 8000

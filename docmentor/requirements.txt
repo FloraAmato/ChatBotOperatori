@@ -1,0 +1,21 @@
+# --- Dipendenze obbligatorie -------------------------------------------
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.5
+PyYAML>=6.0
+numpy>=1.26
+PyMuPDF>=1.24          # parsing PDF con struttura (fallback: pypdf)
+python-multipart>=0.0.9  # upload manuali dalla UI
+
+# --- Test ----------------------------------------------------------------
+pytest>=8.0
+httpx>=0.27
+
+# --- Opzionali (tutte locali) ---------------------------------------------
+# retrieval denso multilingue + reranker cross-encoder:
+# sentence-transformers>=2.6
+# OCR per PDF scansionati:
+# pytesseract>=0.3.10
+# pillow>=10.0
+# fallback parsing PDF senza PyMuPDF:
+# pypdf>=4.0

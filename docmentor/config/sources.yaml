@@ -1,0 +1,12 @@
+# Manifest dei manuali. Il nome citato è sempre «Macroarea – Nome».
+# In alternativa i manuali possono essere organizzati per cartella:
+#   <manuals_dir>/<macroarea>/<file>  (la macroarea è dedotta dalla cartella).
+sources:
+  - macroarea: Aviazione
+    nome: USMA BORDO ANTENNA SENSORS UNIT
+    path: documents/USMA_BORDO_ANTENNA_SENSORS_UNIT.pdf
+    formato: pdf
+  - macroarea: Aviazione
+    nome: USMA BORDO ANTENNA PEDESTAL
+    path: documents/USMA_BORDO_ANTENNA_PEDESTAL.pdf
+    formato: pdf

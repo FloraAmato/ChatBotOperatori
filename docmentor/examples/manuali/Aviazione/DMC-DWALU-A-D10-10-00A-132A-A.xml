@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dmodule>
+  <identAndStatusSection>
+    <dmAddress>
+      <dmIdent>
+        <dmCode modelIdentCode="DWALU" systemDiffCode="A" systemCode="D10"
+                subSystemCode="1" subSubSystemCode="0" assyCode="00"
+                disassyCode="00" disassyCodeVariant="A"
+                infoCode="132" infoCodeVariant="A" itemLocationCode="A"/>
+      </dmIdent>
+      <dmAddressItems>
+        <dmTitle>
+          <techName>DWALU</techName>
+          <infoName>Procedura di spegnimento</infoName>
+        </dmTitle>
+      </dmAddressItems>
+    </dmAddress>
+  </identAndStatusSection>
+  <content>
+    
+    <procedure>
+      <mainProcedure>
+        <proceduralStep><para>Verificare che non siano presenti allarmi
+        attivi sull'indicatore IL-3.</para></proceduralStep>
+        <proceduralStep><para>Portare l'interruttore DWALU sul pannello
+        superiore in posizione OFF.</para></proceduralStep>
+        <proceduralStep><para>Annotare lo spegnimento nel registro di
+        cabina.</para></proceduralStep>
+      </mainProcedure>
+    </procedure>
+    
+  </content>
+</dmodule>

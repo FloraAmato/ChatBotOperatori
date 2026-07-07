@@ -1,0 +1,63 @@
+# Mapping infoCode S1000D -> sotto-agente di sezione (prefisso più lungo vince).
+# Sotto-agenti: operazione, installazione, rimozione, manutenzione, descrizione
+infocode_to_agent:
+  "0": descrizione        # descrizione
+  "1": operazione         # operazione/funzionamento
+  "2": manutenzione       # servicing / manutenzione
+  "3": manutenzione       # ispezioni e test
+  "4": descrizione        # individuazione guasti
+  "5": rimozione          # rimozione / disconnessione / smontaggio
+  "6": manutenzione       # riparazioni
+  "7": installazione      # montaggio / installazione / connessione
+  "8": installazione      # imballaggio e stoccaggio
+  "9": manutenzione       # varie/manutentivo (es. 921 sostituzione)
+
+# infoCode considerati "di manutenzione" per le interrogazioni per codice
+# ("mi dici le manutenzioni associate a ...?")
+maintenance_prefixes: ["2", "3", "6", "9"]
+
+# Classificazione delle sezioni PDF (parola chiave nel titolo -> sotto-agente)
+title_keywords_to_agent:
+  accensione: operazione
+  avviamento: operazione
+  spegnimento: operazione
+  arresto: operazione
+  apertura: operazione
+  chiusura: operazione
+  funzionamento: operazione
+  installazione: installazione
+  collegamento: installazione
+  connessione: installazione
+  montaggio: installazione
+  rimozione: rimozione
+  smontaggio: rimozione
+  scollegamento: rimozione
+  disconnessione: rimozione
+  sostituzione: manutenzione
+  manutenzione: manutenzione
+  ispezione: manutenzione
+  riparazione: manutenzione
+  lubrificazione: manutenzione
+  pulizia: manutenzione
+  descrizione: descrizione
+  composizione: descrizione
+  avarie: descrizione
+  guasti: descrizione
+  sintomi: descrizione
+
+# Mappa intento -> sotto-agenti da attivare (in ordine di priorità;
+# l'orchestratore ne attiva al massimo `max_parallel_subagents`).
+intent_to_agents:
+  accensione: [operazione, descrizione]
+  spegnimento: [operazione, descrizione]
+  apertura: [operazione, rimozione]
+  chiusura: [operazione, installazione]
+  installazione: [installazione, operazione]
+  connessione: [installazione, operazione]
+  disconnessione: [rimozione, operazione]
+  rimozione: [rimozione, manutenzione]
+  manutenzione: [manutenzione, rimozione, installazione]
+  descrizione: [descrizione, operazione]
+  guasti: [descrizione, manutenzione]
+  elenco_procedure: [manutenzione, operazione]
+  generico: [operazione, manutenzione, descrizione]

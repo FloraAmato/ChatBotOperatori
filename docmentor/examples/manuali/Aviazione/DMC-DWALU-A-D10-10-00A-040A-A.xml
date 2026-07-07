@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dmodule>
+  <identAndStatusSection>
+    <dmAddress>
+      <dmIdent>
+        <dmCode modelIdentCode="DWALU" systemDiffCode="A" systemCode="D10"
+                subSystemCode="1" subSubSystemCode="0" assyCode="00"
+                disassyCode="00" disassyCodeVariant="A"
+                infoCode="040" infoCodeVariant="A" itemLocationCode="A"/>
+      </dmIdent>
+      <dmAddressItems>
+        <dmTitle>
+          <techName>DWALU</techName>
+          <infoName>Descrizione generale</infoName>
+        </dmTitle>
+      </dmAddressItems>
+    </dmAddress>
+  </identAndStatusSection>
+  <content>
+    
+    <description>
+      <levelledPara><title>Funzione dell'unità</title>
+        <para>La Drain Water Alarm Unit (DWALU) è l'unità di allarme che
+        monitora l'accumulo di acqua di drenaggio nel vano avionica del
+        velivolo. È composta dal sensore capacitivo SC-1, dalla centralina
+        di allarme CA-2 e dall'indicatore luminoso in cabina IL-3.</para>
+      </levelledPara>
+      <levelledPara><title>Interfacce</title>
+        <para>La DWALU è alimentata a 28 Vdc dalla barra essenziale e
+        comunica con il sistema di manutenzione centralizzato tramite bus
+        ARINC 429.</para>
+      </levelledPara>
+    </description>
+    
+  </content>
+</dmodule>

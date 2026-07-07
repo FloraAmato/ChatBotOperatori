@@ -1,0 +1,28 @@
+# Sinonimi di dominio: ogni gruppo elenca le forme equivalenti usate da
+# operatori e manutentori. Usati per: espansione query nei sotto-agenti,
+# riconoscimento dell'intento nel router, matching lessicale del verificatore.
+groups:
+  - [accensione, accendere, accende, avvio, avviamento, avviare, attivazione,
+     attivare, "power-on", "power on", "start-up", startup, start]
+  - [spegnimento, spegnere, spegne, arresto, arrestare, disattivazione,
+     disattivare, shutdown, "power-off", "power off", stop]
+  - [manutenzione, manutenzioni, manutentiva, manutentive, manutentivo,
+     manutiene, manutenere, mantenere, mantenimento, servicing]
+  - [sostituzione, sostituire, sostituisce, ricambio, replacement]
+  - [riparazione, riparare, repair]
+  - [ispezione, ispezioni, ispezionare, controllo, verifica, test, check]
+  - [installazione, installare, installa, istallazione, istallare, montaggio,
+     montare, installation]
+  - [rimozione, rimuovere, smontaggio, smontare, removal]
+  - [apertura, aprire, apre, "opening"]
+  - [chiusura, chiudere, chiude, "closing"]
+  - [connessione, connettere, collegamento, collegare, collega, cablaggio,
+     connection, connect]
+  - [disconnessione, disconnettere, scollegamento, scollegare, scollega,
+     disconnect]
+  - [procedura, procedure, operazione, operazioni, istruzione, istruzioni,
+     passi, sequenza]
+  - [descrizione, composizione, composto, componenti, struttura, architettura]
+  - [guasto, guasti, avaria, avarie, anomalia, anomalie, sintomo, sintomi,
+     failure, fault]
+  - [strumento, apparato, unita, sistema, equipaggiamento, dispositivo]

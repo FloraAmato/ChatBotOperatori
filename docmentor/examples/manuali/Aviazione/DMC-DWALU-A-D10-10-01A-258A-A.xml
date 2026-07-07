@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dmodule>
+  <identAndStatusSection>
+    <dmAddress>
+      <dmIdent>
+        <dmCode modelIdentCode="DWALU" systemDiffCode="A" systemCode="D10"
+                subSystemCode="1" subSubSystemCode="0" assyCode="10"
+                disassyCode="01" disassyCodeVariant="A"
+                infoCode="258" infoCodeVariant="A" itemLocationCode="A"/>
+      </dmIdent>
+      <dmAddressItems>
+        <dmTitle>
+          <techName>DWALU</techName>
+          <infoName>Pulizia del sensore SC-1</infoName>
+        </dmTitle>
+      </dmAddressItems>
+    </dmAddress>
+  </identAndStatusSection>
+  <content>
+    
+    <procedure>
+      <preliminaryRqmts>
+        <reqCondGroup><reqCond>DWALU spenta da almeno 2 minuti</reqCond></reqCondGroup>
+      </preliminaryRqmts>
+      <mainProcedure>
+        <proceduralStep>
+          <caution><para>Non usare solventi sul sensore capacitivo SC-1:
+          impiegare esclusivamente un panno umido e detergente neutro.</para></caution>
+          <para>Rimuovere il coperchio di protezione del sensore SC-1
+          svitando le due viti a testa zigrinata.</para>
+        </proceduralStep>
+        <proceduralStep><para>Pulire l'elemento sensibile con panno umido e
+        detergente neutro, quindi asciugare.</para></proceduralStep>
+        <proceduralStep><para>Rimontare il coperchio e serrare a mano le due
+        viti.</para></proceduralStep>
+      </mainProcedure>
+    </procedure>
+    
+  </content>
+</dmodule>

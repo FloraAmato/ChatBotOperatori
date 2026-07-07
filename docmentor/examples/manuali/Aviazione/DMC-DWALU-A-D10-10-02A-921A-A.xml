@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dmodule>
+  <dmaddres>
+    <dmcode>DWALU-A-D10-10-02A-921A-A</dmcode>
+    <assycode>10</assycode>
+    <infocode>921</infocode>
+    <dmtitle><techname>DWALU</techname>
+    <infoname>Sostituzione del sensore SC-1</infoname></dmtitle>
+  </dmaddres>
+  <content>
+    <procedure>
+      <mainProcedure>
+        <proceduralStep>
+          <warning><para>Scollegare l'alimentazione 28 Vdc della DWALU prima
+          di scollegare il connettore J1: tensione presente sui contatti.</para></warning>
+          <para>Scollegare il connettore J1 dal sensore SC-1.</para>
+        </proceduralStep>
+        <proceduralStep><para>Rimuovere le quattro viti di fissaggio e
+        sostituire il sensore SC-1 con il ricambio P/N DW-SC1-002.</para></proceduralStep>
+        <proceduralStep><para>Ricollegare il connettore J1 e serrare le viti
+        alla coppia di 2,5 Nm.</para></proceduralStep>
+      </mainProcedure>
+    </procedure>
+  </content>
+</dmodule>

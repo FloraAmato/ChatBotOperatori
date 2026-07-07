@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocMentor — Assistente manuali tecnici</title>
+<style>
+  :root { --blue:#0a5cad; --bg:#f4f6f8; --warn:#b45309; }
+  * { box-sizing:border-box; }
+  body { font-family:system-ui,-apple-system,sans-serif; margin:0; background:var(--bg); color:#1c2733; }
+  header { background:var(--blue); color:#fff; padding:.7rem 1.2rem; display:flex; align-items:center; gap:1rem; }
+  header h1 { font-size:1.05rem; margin:0; font-weight:600; }
+  nav button { background:transparent; border:1px solid rgba(255,255,255,.5); color:#fff;
+               border-radius:6px; padding:.3rem .8rem; margin-right:.4rem; cursor:pointer; }
+  nav button.active { background:#fff; color:var(--blue); font-weight:600; }
+  main { max-width:72rem; margin:0 auto; padding:1rem; }
+  .tab { display:none; } .tab.visible { display:block; }
+
+  #layout { display:grid; grid-template-columns:2fr 1fr; gap:1rem; }
+  @media (max-width:60rem){ #layout{grid-template-columns:1fr} }
+  .panel { background:#fff; border:1px solid #dbe2ea; border-radius:10px; padding:1rem; }
+  #chatlog { height:60vh; overflow-y:auto; display:flex; flex-direction:column; gap:.8rem; }
+  .msg { padding:.7rem .9rem; border-radius:10px; max-width:95%; white-space:pre-wrap; line-height:1.45; }
+  .user { background:#dbeafe; align-self:flex-end; }
+  .bot  { background:#f1f5f9; align-self:flex-start; }
+  .bot.external { border-left:5px solid var(--warn); background:#fef3c7; }
+  .bot .extflag { color:var(--warn); font-weight:700; font-size:.85rem; display:block; margin-bottom:.3rem; }
+  #status { color:#555; font-style:italic; font-size:.9rem; min-height:1.2rem; margin:.4rem 0; }
+  form#chatform { display:flex; gap:.5rem; margin-top:.5rem; }
+  #q { flex:1; padding:.6rem .8rem; border:1px solid #cbd5e1; border-radius:8px; font-size:1rem; }
+  button.primary { background:var(--blue); color:#fff; border:0; border-radius:8px; padding:.6rem 1.1rem; cursor:pointer; }
+  button.ghost { background:#eef2f7; border:1px solid #cbd5e1; border-radius:8px; padding:.5rem .8rem; cursor:pointer; }
+  #sources h3 { margin-top:0; }
+  .source { border-bottom:1px solid #e5eaf0; padding:.5rem 0; font-size:.88rem; }
+  .source a { color:var(--blue); }
+  label.chk { font-size:.85rem; color:#444; display:flex; gap:.35rem; align-items:center; }
+  table { border-collapse:collapse; width:100%; font-size:.9rem; }
+  th,td { border:1px solid #dbe2ea; padding:.4rem .6rem; text-align:left; }
+  progress { width:100%; }
+  textarea { width:100%; min-height:8rem; border:1px solid #cbd5e1; border-radius:8px; padding:.6rem; font-family:inherit; }
+  pre.report { background:#f8fafc; border:1px solid #e2e8f0; padding:1rem; overflow:auto; max-height:50vh; white-space:pre-wrap; }
+  .kpi { display:inline-block; background:#eef2f7; border-radius:8px; padding:.35rem .7rem; margin:.2rem .3rem .2rem 0; font-size:.85rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📘 DocMentor</h1>
+  <nav>
+    <button data-tab="chat" class="active">Chat</button>
+    <button data-tab="admin">Amministrazione</button>
+    <button data-tab="batch">Batch</button>
+  </nav>
+</header>
+<main>
+
+<!-- ============================ CHAT ============================ -->
+<section id="tab-chat" class="tab visible">
+  <div id="layout">
+    <div class="panel">
+      <div id="chatlog"></div>
+      <div id="status"></div>
+      <form id="chatform">
+        <input id="q" autocomplete="off"
+               placeholder="Es.: Qual è la procedura di accensione?">
+        <button class="primary" id="send">Invia</button>
+        <button type="button" class="ghost" id="reset" title="Nuova conversazione">↺</button>
+      </form>
+      <label class="chk"><input type="checkbox" id="allowext">
+        Consenti integrazioni NON tratte dai manuali (verranno evidenziate)</label>
+    </div>
+    <div class="panel" id="sources"><h3>Fonti dell'ultima risposta</h3>
+      <div id="sourcelist"><em>Le citazioni appariranno qui.</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ADMIN ============================ -->
+<section id="tab-admin" class="tab">
+  <div class="panel">
+    <h3>Manuali indicizzati</h3>
+    <div id="doclist">caricamento…</div>
+    <h3>Carica un manuale</h3>
+    <form id="uploadform">
+      <input type="text" id="up-macro" placeholder="Macroarea (es. Aviazione)" required>
+      <input type="file" id="up-file" accept=".pdf,.xml" required>
+      <button class="primary">Carica</button>
+    </form>
+    <h3>Ingestion</h3>
+    <button class="primary" id="ingest">Avvia ingestion</button>
+    <button class="ghost" id="ingest-force">Re-indicizza tutto</button>
+    <div id="ingest-progress"></div>
+    <h3>Statistiche tempi (p50 / p95)</h3>
+    <div id="stats"></div>
+    <h3>Memoria</h3>
+    <button class="ghost" id="clearmem">Cancella memoria persistente</button>
+  </div>
+</section>
+
+<!-- ============================ BATCH ============================ -->
+<section id="tab-batch" class="tab">
+  <div class="panel">
+    <h3>Esecuzione batch delle query di collaudo</h3>
+    <p>Una query per riga (oppure carica un file txt/csv/json).</p>
+    <textarea id="batch-queries">Qual è la procedura di accensione?
+Come si spegne?
+Come si manutiene?</textarea>
+    <p>
+      <button class="primary" id="run-batch">Esegui</button>
+      <input type="file" id="batch-file" accept=".txt,.csv,.json">
+    </p>
+    <div id="batch-out"></div>
+  </div>
+</section>
+</main>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const session = "web-" + (localStorage.dmSession ||= Math.random().toString(36).slice(2,10));
+
+/* ---------- tabs ---------- */
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("visible"));
+  b.classList.add("active");
+  $("#tab-" + b.dataset.tab).classList.add("visible");
+  if (b.dataset.tab === "admin") refreshAdmin();
+});
+
+/* ---------- rendering markdown minimale (grassetto + link) ---------- */
+function esc(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function md(t){
+  return esc(t)
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,
+             '<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
+
+/* ---------- chat ---------- */
+const log = $("#chatlog");
+function addMsg(cls, html){
+  const div = document.createElement("div");
+  div.className = "msg " + cls;
+  div.innerHTML = html;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+  return div;
+}
+
+$("#reset").onclick = async () => {
+  await fetch("/api/chat/reset", {method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({message:"", session_id: session})});
+  log.innerHTML = ""; $("#sourcelist").innerHTML = "<em>Le citazioni appariranno qui.</em>";
+};
+
+$("#chatform").onsubmit = async (e) => {
+  e.preventDefault();
+  const q = $("#q").value.trim();
+  if (!q) return;
+  $("#q").value = "";
+  addMsg("user", esc(q));
+  const bot = addMsg("bot", "…");
+  let text = "";
+  $("#send").disabled = true;
+  try {
+    const resp = await fetch("/api/chat", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({message:q, session_id:session,
+                            allow_external: $("#allowext").checked})});
+    const reader = resp.body.getReader();
+    const dec = new TextDecoder();
+    let buf = "";
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream:true});
+      let idx;
+      while ((idx = buf.indexOf("\n\n")) >= 0) {
+        const line = buf.slice(0, idx).trim();
+        buf = buf.slice(idx + 2);
+        if (!line.startsWith("data:")) continue;
+        const ev = JSON.parse(line.slice(5));
+        if (ev.type === "status") $("#status").textContent = ev.text;
+        else if (ev.type === "token") { text += ev.text; bot.innerHTML = md(text); log.scrollTop = log.scrollHeight; }
+        else if (ev.type === "sources") renderSources(ev.sources);
+        else if (ev.type === "error") { text += "\n[errore: " + ev.text + "]"; bot.innerHTML = md(text); }
+        else if (ev.type === "done") {
+          $("#status").textContent = "";
+          // segnalazione visiva di contenuti non provenienti dai manuali
+          if (/NON proviene dai manuali|Nota del verificatore/i.test(text)) {
+            bot.classList.add("external");
+            bot.innerHTML = '<span class="extflag">⚠️ Contiene parti non tratte dai manuali o non verificate</span>' + md(text);
+          }
+        }
+      }
+    }
+  } catch (err) { bot.innerHTML = md(text + "\n[connessione interrotta: " + err + "]"); }
+  $("#send").disabled = false;
+};
+
+function renderSources(sources){
+  const el = $("#sourcelist");
+  el.innerHTML = "";
+  const seen = new Set();
+  sources.forEach(s => {
+    const key = s.citation;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const d = document.createElement("div");
+    d.className = "source";
+    d.innerHTML = md(s.citation);
+    el.appendChild(d);
+  });
+}
+
+/* ---------- admin ---------- */
+async function refreshAdmin(){
+  const st = await (await fetch("/api/admin/status")).json();
+  $("#doclist").innerHTML = "<table><tr><th>Macroarea</th><th>Documento</th><th>Formato</th><th>Chunk</th></tr>" +
+    st.documents.map(d => `<tr><td>${esc(d.macroarea)}</td><td>${esc(d.name)}</td><td>${esc(d.formato)}</td><td>${d.n_chunks}</td></tr>`).join("") +
+    "</table>";
+  const stats = st.stats || {};
+  $("#stats").innerHTML = Object.keys(stats).length
+    ? Object.entries(stats).map(([k,v]) =>
+        `<span class="kpi">${esc(k)}: p50 ${v.p50.toFixed(3)}s · p95 ${v.p95.toFixed(3)}s (n=${v.n})</span>`).join("")
+    : "<em>ancora nessun dato</em>";
+  if (st.ingest.running) {
+    $("#ingest-progress").innerHTML = "<progress></progress> " + esc(st.ingest.progress || "");
+    setTimeout(refreshAdmin, 1500);
+  } else if (st.ingest.report) {
+    $("#ingest-progress").innerHTML = "<pre class='report'>" + esc(st.ingest.report) + "</pre>";
+  }
+}
+async function startIngest(force){
+  await fetch("/api/admin/ingest?force=" + force, {method:"POST"});
+  refreshAdmin();
+}
+$("#ingest").onclick = () => startIngest(false);
+$("#ingest-force").onclick = () => startIngest(true);
+$("#clearmem").onclick = async () => {
+  if (confirm("Cancellare tutta la memoria persistente?")) {
+    await fetch("/api/admin/memory", {method:"DELETE"});
+    alert("Memoria cancellata.");
+  }
+};
+$("#uploadform").onsubmit = async (e) => {
+  e.preventDefault();
+  const fd = new FormData();
+  fd.append("macroarea", $("#up-macro").value.trim() || "Generale");
+  fd.append("file", $("#up-file").files[0]);
+  const r = await (await fetch("/api/admin/upload", {method:"POST", body:fd})).json();
+  alert(r.ok ? "Caricato: " + r.path + "\nAvvia l'ingestion per indicizzarlo." : "Errore");
+  refreshAdmin();
+};
+
+/* ---------- batch ---------- */
+$("#run-batch").onclick = async () => {
+  const queries = $("#batch-queries").value.split("\n").map(s => s.trim()).filter(Boolean);
+  $("#batch-out").innerHTML = "<em>esecuzione in corso…</em>";
+  const r = await (await fetch("/api/batch", {method:"POST",
+    headers:{"Content-Type":"application/json"}, body: JSON.stringify({queries})})).json();
+  $("#batch-out").innerHTML = "<pre class='report'>" + esc(r.markdown) + "</pre>";
+};
+$("#batch-file").onchange = async (e) => {
+  const fd = new FormData();
+  fd.append("file", e.target.files[0]);
+  $("#batch-out").innerHTML = "<em>esecuzione in corso…</em>";
+  const r = await (await fetch("/api/batch/file", {method:"POST", body:fd})).json();
+  $("#batch-out").innerHTML = "<pre class='report'>" + esc(r.markdown) + "</pre>";
+};
+</script>
+</body>
+</html>
